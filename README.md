@@ -39,7 +39,7 @@ Target a specific agent with `-a` when it isn't auto-detected, e.g. `-a claude-c
   ns-init-workspace      ├─ P2  ns-solution-architect
   ns-github-setup        ├─ P3  ns-configurator                ns-pr-create
                          ├─ P3  ns-suitescript-dev      ───►   ns-pr-diagnose
-                         ├─ P3  ns-workflow-dev                 ns-pr-merge
+                         ├─ P3  ns-workflow-dev
                          ├─ P4  ns-data-migrator
                          ├─ P5  ns-test-manager                 ns-object-sync
                          └─ P6  ns-change-orchestrator          ns-conflict-resolve
@@ -55,6 +55,8 @@ Target a specific agent with `-a` when it isn't auto-detected, e.g. `-a claude-c
 3. **Author** every document (BRD, Charter, SDD, test plan…) through the three-phase co-writing protocol, which keeps you in control of structure and content.
 4. **Ship** changes through the SDF source-control and pull-request skills.
 
+Merging and releasing have no skill here. For the COEX NetSuite project, the delivery procedure is in the release runbook and PLAYBOOK § 3 of `COEX-Atelier/netsuite`.
+
 ---
 
 ## Skills by category
@@ -67,7 +69,7 @@ Skills are grouped into five folders. Each folder has a `README.md` describing t
 | **Implementation Lifecycle** | [`skills/implementation-lifecycle/`](skills/implementation-lifecycle/) | The 7-phase methodology — orchestrator plus the architecture, configuration, SuiteScript, SuiteFlow, data, testing, and change-management specialists. |
 | **Deliverable Authoring** | [`skills/deliverable-authoring/`](skills/deliverable-authoring/) | The co-writing protocol every deliverable runs through (align → develop → approve). |
 | **Source Control & CI** | [`skills/source-control/`](skills/source-control/) | SDF-aware git and CI: syncing UI edits back to git, resolving conflicts, diagnosing CI failures. |
-| **Pull Requests** | [`skills/pull-requests/`](skills/pull-requests/) | The create → diagnose → merge path for SDF feature branches. |
+| **Pull Requests** | [`skills/pull-requests/`](skills/pull-requests/) | The create → diagnose path for SDF feature branches. |
 
 ---
 
@@ -92,8 +94,7 @@ Skills are grouped into five folders. Each folder has a `README.md` describing t
 | Pull a UI-edited object back into git | `ns-object-sync` |
 | Resolve an SDF merge conflict | `ns-conflict-resolve` |
 | Understand why a CI run failed | `ns-ci-diagnose` |
-| Open, unblock, or merge a pull request | `ns-pr-create` / `ns-pr-diagnose` / `ns-pr-merge` |
-| Cut a versioned release + changelog from main | `ns-release` |
+| Open or unblock a pull request | `ns-pr-create` / `ns-pr-diagnose` |
 | Analyze a session for friction and improvement signals | `ns-session-retrospective` |
 
 ---
@@ -119,8 +120,6 @@ Every skill, alphabetically, with the folder it lives in. Each folder's own `REA
 | `ns-object-sync` | source-control | Sync a single SDF-owned, UI-edited object back into Git safely. |
 | `ns-pr-create` | pull-requests | Create a NetSuite-aware pull request from a feature branch. |
 | `ns-pr-diagnose` | pull-requests | Triage why an open PR cannot merge and route to the right specialist. |
-| `ns-pr-merge` | pull-requests | Safely merge a PR and confirm the downstream deployment target. |
-| `ns-release` | source-control | Cut a versioned release from `main` — pick the next semantic version, build a grouped changelog from commits since the last tag, and publish the GitHub release. |
 | `ns-review` | implementation-lifecycle | Shared review & sign-off protocol any skill delegates to via `<skill> review @<artifact>`: validate against the governing spec through the caller's lens, write findings into the doc, and append a `SIGNED` / `CHANGES REQUESTED` block the Phase Gate reads. |
 | `ns-session-retrospective` | implementation-lifecycle | Analyze a completed session to surface frictions, pivots, and skill gaps; publish a privacy-safe report as a GitHub issue. |
 | `ns-solution-architect` | implementation-lifecycle | Turn business requirements into NetSuite design artifacts (SDD, Fit-Gap, RTM). |
@@ -142,7 +141,7 @@ Every skill, alphabetically, with the folder it lives in. Each folder's own `REA
 **Existing SDF repo that needs DevOps discipline**
 1. `ns-github-setup` — one-time CI/CD, ownership, and drift setup.
 2. `ns-object-sync` — bring UI-originated object changes back into Git.
-3. `ns-ci-diagnose`, `ns-pr-diagnose`, `ns-conflict-resolve`, `ns-pr-merge` — the delivery loop, as needed.
+3. `ns-ci-diagnose`, `ns-pr-diagnose`, `ns-conflict-resolve` — the delivery loop, as needed.
 
 **Deliverable-heavy work**
 1. `ns-cowrite-align` → 2. `ns-cowrite-develop` → 3. `ns-cowrite-approve`.
@@ -156,8 +155,8 @@ skills/
 ├── project-setup/            # ns-init-project, ns-init-workspace, ns-github-setup
 ├── implementation-lifecycle/ # ns-erp-navigator + 7 phase specialists + ns-review + ns-session-retrospective
 ├── deliverable-authoring/    # ns-cowrite-align / -develop / -approve
-├── source-control/           # ns-object-sync, ns-conflict-resolve, ns-ci-diagnose, ns-release
-└── pull-requests/            # ns-pr-create, ns-pr-diagnose, ns-pr-merge
+├── source-control/           # ns-object-sync, ns-conflict-resolve, ns-ci-diagnose
+└── pull-requests/            # ns-pr-create, ns-pr-diagnose
 ```
 
 Skills reference each other by name, so the folder a skill lives in is purely organizational — moving a skill between categories does not change how it is invoked.
