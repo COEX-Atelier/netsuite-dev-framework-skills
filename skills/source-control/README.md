@@ -8,4 +8,4 @@ SDF-aware git and CI operations that keep source control and the NetSuite accoun
 | **ns-conflict-resolve** | Resolves merge conflicts in SDF project files (`Objects/*.xml`, `manifest.xml`, FileCabinet) using SDF-aware rules instead of treating them as plain text. |
 | **ns-ci-diagnose** | Reads a failing GitHub Actions SDF workflow run and returns one root cause and one exact fix, matching logs against the SDF failure catalogue. |
 
-Merging and releasing have no skill here. For the COEX NetSuite project, the delivery procedure is in the release runbook and PLAYBOOK § 3 of `COEX-Atelier/netsuite`.
+This library has no skill for merging or releasing. For the branch and deployment model, see [the branch and environment map](../project-setup/ns-github-setup/references/branch_environment_map.md). Follow your own project's release procedure.

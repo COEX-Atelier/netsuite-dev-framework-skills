@@ -55,7 +55,7 @@ Target a specific agent with `-a` when it isn't auto-detected, e.g. `-a claude-c
 3. **Author** every document (BRD, Charter, SDD, test plan…) through the three-phase co-writing protocol, which keeps you in control of structure and content.
 4. **Ship** changes through the SDF source-control and pull-request skills.
 
-Merging and releasing have no skill here. For the COEX NetSuite project, the delivery procedure is in the release runbook and PLAYBOOK § 3 of `COEX-Atelier/netsuite`.
+This library has no skill for merging or releasing. For the branch and deployment model, see [the branch and environment map](skills/project-setup/ns-github-setup/references/branch_environment_map.md). Follow your own project's release procedure.
 
 ---
 
